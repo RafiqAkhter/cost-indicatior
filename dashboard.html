@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost Indicatior</title>
+<style>
+body {{font:16px/1.55 system-ui;color:#20384a;background:#f1f5f8;margin:0;padding:5vw}}
+main {{max-width:660px;margin:auto;background:white;padding:clamp(20px,5vw,44px);border-radius:14px}}
+h1 {{font-size:clamp(24px,5vw,34px);margin:0}} strong {{font-size:42px;color:#006665}}
+table {{width:100%;border-collapse:collapse;margin:20px 0}} td,th {{border-bottom:1px solid #dae4e9;padding:12px 0;text-align:left}}
+td:last-child,th:last-child {{text-align:right;font-variant-numeric:tabular-nums}}
+button,a {{font:inherit;color:#006665}} button {{background:#006665;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}}
+form {{display:flex;gap:20px;align-items:center}} small {{color:#486274}} p:empty {{display:none}}
+</style>
+<main>
+<h1>Cost Indicatior</h1>
+<p>Foundry spending · {month} · Month to date</p>
+<strong>₹{total}</strong>
+<table><thead><tr><th>Model</th><th>Cost</th></tr></thead><tbody>{details}</tbody></table>
+<p>{comparison}</p>
+<small>Latest billing date {latest} · Refreshed {refreshed}</small>
+<p>Azure billing data can arrive up to 72 hours late.</p>
+<form method="post" action="/explain"><input type="hidden" name="csrf" value="{csrf}"><button>Explain costs</button><a href="/">Refresh</a></form>
+<p>{insight}</p>
+<a href="/logout">Sign out</a>
+</main>
+</html>
